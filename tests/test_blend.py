@@ -41,8 +41,9 @@ def test_weights_all_zero_falls_back_to_uniform():
 class MockClip:
     """Deterministic fake encoder.
 
-    tokenize: one token per word. encode: hidden state of token j is a
-    vector filled with (position + hash-of-word), so the shared base
+    tokenize: one token per word. encode: hidden state of token j is
+    derived from (position + hash-of-word), spread non-uniformly
+    across dims so rows are not all collinear, and the shared base
     prefix is identical across passes and artist spans are separable.
     """
 
@@ -54,7 +55,7 @@ class MockClip:
         rows = []
         for pos, tok in enumerate(tokens):
             v = float((sum(tok.encode()) % 7) + pos)
-            rows.append([v] * dim)
+            rows.append([v * (j + 1) + j * j for j in range(dim)])
         tensor = torch.tensor([rows], dtype=torch.float32)
         pooled = tensor.mean(dim=1)
         return [[tensor, {"pooled_output": pooled}]]
@@ -186,7 +187,7 @@ def test_adapter_delta_keeps_base_length():
 
 
 def _run_strength(artists_weights, strength):
-    node = _node()
+    node = AnimaArtistHiddenBlend()
     kwargs = {}
     for i, (name, w) in enumerate(artists_weights, start=1):
         kwargs[f"artist_{i}"] = name

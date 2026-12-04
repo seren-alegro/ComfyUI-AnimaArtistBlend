@@ -223,9 +223,12 @@ class AnimaArtistHiddenBlend:
             return (self._adapter_delta(clip, base_prompt, artists,
                                         weights, strength),)
 
-        return (self._pooled_token(clip, base_prompt, artists, weights,
-                                   full_text, strength, deviation_gain,
-                                   extract_mode),)
+        if blend_mode == "pooled_token":
+            return (self._pooled_token(clip, base_prompt, artists, weights,
+                                       full_text, strength, deviation_gain,
+                                       extract_mode),)
+
+        raise ValueError(f"unknown blend_mode: {blend_mode!r}")
 
     # -- shared helpers ------------------------------------------------
     @staticmethod

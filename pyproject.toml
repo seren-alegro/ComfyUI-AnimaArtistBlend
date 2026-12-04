@@ -1,7 +1,8 @@
 [project]
-name = "ComfyUI-AnimaArtistBlend"
-description = "Blend multiple artist tags in Qwen3 0.6B hidden-state space for Anima (private test)"
+name = "comfyui-anima-artist-blend"
+description = "Blend multiple artist tags in Qwen3 0.6B hidden-state space for Anima"
 version = "0.5.1"
+license = "MIT"
 requires-python = ">=3.10"
 dependencies = []
 
@@ -9,6 +10,5 @@ dependencies = []
 Repository = "https://github.com/seren-alegro/ComfyUI-AnimaArtistBlend"
 
 [tool.comfy]
-PublisherId = "seren"
+PublisherId = "seren-alegro"
 DisplayName = "Anima Artist Blend"
-Icon = ""
